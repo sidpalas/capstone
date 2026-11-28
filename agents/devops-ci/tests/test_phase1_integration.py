@@ -112,6 +112,8 @@ def test_end_to_end_deepseek_tool_call_and_idempotent_pr_publication(
     def deepseek_handler(request: httpx.Request) -> httpx.Response:
         payload = json.loads(request.content)
         deepseek_payloads.append(payload)
+        assert payload["model"] == "deepseek-flash"
+        assert payload["thinking"] == {"type": "disabled"}
         if len(deepseek_payloads) == 1:
             assert "tools" in payload
             return httpx.Response(

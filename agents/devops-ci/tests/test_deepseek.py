@@ -10,7 +10,8 @@ def test_deepseek_client_uses_json_mode_and_parses_response():
         assert request.url == "https://api.deepseek.com/chat/completions"
         assert request.headers["Authorization"] == "Bearer test-key"
         payload = json.loads(request.content)
-        assert payload["model"] == "deepseek-chat"
+        assert payload["model"] == "deepseek-flash"
+        assert payload["thinking"] == {"type": "disabled"}
         assert payload["response_format"] == {"type": "json_object"}
         assert payload["temperature"] == 0
         return httpx.Response(

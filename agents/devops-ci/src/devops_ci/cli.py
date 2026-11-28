@@ -129,9 +129,9 @@ def run(argv: list[str] | None = None) -> int:
                 "max_tool_calls": policy.investigation.max_tool_calls,
                 "deepseek_api_key_configured": configured,
                 "deepseek_base_url": os.getenv(
-                    "DEEPSEEK_BASE_URL", "https://api.deepseek.com"
+                    "DEEPSEEK_BASE_URL", DeepSeekConfig.base_url
                 ),
-                "deepseek_model": os.getenv("DEEPSEEK_MODEL", "deepseek-chat"),
+                "deepseek_model": os.getenv("DEEPSEEK_MODEL", DeepSeekConfig.model),
             }
         )
         if args.require_api_key and not configured:

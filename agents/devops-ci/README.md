@@ -11,7 +11,7 @@ An evidence-first GitHub Actions failure investigator using deterministic parsin
 - Best-effort secret redaction and bounded head/tail log processing
 - Go, Jest, Pytest, and generic error extraction
 - Seven labeled parser fixtures
-- DeepSeek OpenAI-compatible JSON client using `deepseek-chat`
+- DeepSeek OpenAI-compatible JSON client using `deepseek-flash` in non-thinking mode
 
 ### Phase 1: automatic read-only investigation
 
@@ -56,7 +56,7 @@ Python 3.11 or newer is required.
 
 Current verified results:
 
-- 28 tests passed
+- 29 tests passed
 - Ruff lint and format checks passed
 - 7/7 parser fixtures passed
 - Investigation schema and read-only policy validated
@@ -77,7 +77,7 @@ The output contains extracted errors and metadata, not the complete raw log. Red
 
 ```bash
 export DEEPSEEK_API_KEY='your-key'
-export DEEPSEEK_MODEL='deepseek-chat'
+export DEEPSEEK_MODEL='deepseek-flash'
 export DEEPSEEK_BASE_URL='https://api.deepseek.com'
 
 .venv/bin/devops-ci check-config --require-api-key

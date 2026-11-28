@@ -7,6 +7,7 @@ import time
 from collections.abc import Callable
 from dataclasses import dataclass, field
 from typing import Any, ClassVar
+from urllib.parse import urlsplit
 
 import httpx
 
@@ -19,7 +20,7 @@ class DeepSeekError(RuntimeError):
 class DeepSeekConfig:
     api_key: str
     base_url: str = "https://api.deepseek.com"
-    model: str = "deepseek-chat"
+    model: str = "deepseek-flash"
     timeout_seconds: float = 45.0
     max_retries: int = 2
 
@@ -78,6 +79,9 @@ class DeepSeekClient:
             "max_tokens": max_tokens,
             "stream": False,
         }
+        if urlsplit(self.config.base_url).hostname == "api.deepseek.com":
+            # Keep the tool-call and JSON protocol of the retired non-thinking model.
+            payload["thinking"] = {"type": "disabled"}
         if tools:
             payload["tools"] = tools
             payload["tool_choice"] = "auto"
